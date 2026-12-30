@@ -1,0 +1,23 @@
+# Only explicitly listed code, documentation, fonts and synthetic examples belong in Git.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/AGENTS.md
+!/A4.md
+!/film.py
+!/cuts.py
+!/report.py
+!/requirements.txt
+!/fonts/
+!/fonts/NanumMyeongjo-Regular.ttf
+!/fonts/NanumMyeongjo-Bold.ttf
+!/fonts/OFL.txt
+!/example/
+!/example/sample.mp4
+!/example/sample.pdf
+!/example/preview.png
+!/input/
+!/input/.gitkeep
+!/tests/
+!/tests/test_film.py

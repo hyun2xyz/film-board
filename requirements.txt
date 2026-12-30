@@ -1,0 +1,6 @@
+scenedetect==0.7.4
+opencv-python==5.1.0.95
+color-analysis-tool==4.2.0
+Pillow==13.0.0
+reportlab==4.5.1
+numpy>=2.1,<3
