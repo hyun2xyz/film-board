@@ -1,58 +1,77 @@
 # Film Board
 
-영상 한 편을 **A4 PDF 한 개**로 만듭니다. 첫 장에서 전체 샷의 흐름을 보고, 화면을 누르면 해당 샷의 프레임과 팔레트가 크게 열립니다.
+Turn a video on your computer into **one A4 storyboard PDF**. The first page shows the sequence at a glance. Select a frame to see that shot’s timing, stills and color palette on its own page.
 
-[예제 PDF 보기](example/sample.pdf) · [프로젝트 ZIP 받기](https://github.com/hyun2xyz/film-board/archive/refs/heads/main.zip)
+[View the sample PDF](example/sample.pdf) · [Download the project ZIP](https://github.com/hyun2xyz/film-board/archive/refs/heads/main.zip)
 
-[![첫 장의 6샷과 두 번째 샷의 프레임·대표색 5개가 나란히 보이는 예제](example/preview.png)](example/sample.pdf)
+[![A six-shot overview beside the detail page for shot 2, with three sailboat stills and five color swatches](example/preview.png)](example/sample.pdf)
 
-## Codex가 처음이라면
+## First time using Codex?
 
-1. 컴퓨터에 [ChatGPT 데스크톱 앱](https://chatgpt.com/download/)을 설치하고 로그인합니다. 앱에서 **Codex**를 선택합니다. [공식 시작 안내](https://developers.openai.com/codex/quickstart/)
-2. 컴퓨터에 새 폴더를 만들고 분석할 영상 **한 편**을 넣습니다. 예제로 먼저 해보려면 비워 두세요.
-3. Codex에서 그 폴더를 열고 아래 문장을 복사해 보냅니다.
+1. Install the [ChatGPT desktop app](https://chatgpt.com/download/), sign in and select **Codex**. See the [official quickstart](https://developers.openai.com/codex/quickstart/) if you need help.
+2. Create a folder on your computer. Put **one video** in it, or leave it empty to try the sample.
+3. Open that folder in Codex. Copy and send this message.
 
 ```text
-https://github.com/hyun2xyz/film-board 를 이 폴더 안의 film-board 폴더에 받아 줘.
-AGENTS.md를 읽고 필요한 도구를 설치해 줘.
-내가 넣은 영상의 첫 30초를 로컬에서 분석해 줘. 영상이 없으면 예제 영상을 써 줘.
-원본은 그대로 두고 결과 PDF 한 개만 열 수 있게 링크로 줘.
+Download https://github.com/hyun2xyz/film-board into a new subfolder named film-board.
+Read AGENTS.md and A4.md there and set up the required tools.
+Run film.py locally on the first 30 seconds of the video in the folder I opened.
+If that folder has no video, use example/sample.mp4 from the project.
+Keep the original unchanged. Do not upload the video or frames.
+Give me one clickable link to the finished PDF.
 ```
 
-첫 실행에는 코드와 분석 도구를 내려받을 권한이 필요할 수 있습니다. 분석 프로그램은 컴퓨터에서 실행되며 영상을 업로드하지 않습니다. 터미널에 명령어를 입력하거나 별도 분석 API 키를 만들 필요가 없습니다.
+Codex may ask for permission to download the project and its dependencies. Film Board processes the video locally. You can use it without typing terminal commands or setting up a separate analysis API key.
 
-**결과**는 답변의 링크나 `film-board/output/pdf/`에서 엽니다. 예제는 12초, 6샷, 총 7쪽입니다. 같은 영상을 다시 분석하면 파일명에 `-02`처럼 번호가 붙습니다.
+**Open your PDF** from the link in the reply or find it in `film-board/output/pdf/`. The 12-second sample produces **6 shots and 7 pages**. Repeat runs keep earlier PDFs and add a suffix such as `-02` to the new filename.
 
-## 다음 영상부터
+If Codex cannot download the project, [download the ZIP](https://github.com/hyun2xyz/film-board/archive/refs/heads/main.zip) and unzip it. Open the folder containing `AGENTS.md` in Codex and ask it to run the sample.
 
-`film-board` 폴더를 열고 `input`에 영상을 넣은 뒤 원하는 구간을 말하세요.
+## Analyze another video
 
-- “이 영상 전체를 분석해 줘.”
-- “1분 10초부터 30초만 PDF로 만들어 줘.”
-- “컷이 너무 잘게 나뉘었어. 감도를 낮춰서 다시 만들어 줘.”
+Open the project folder in Codex, put your video in `input/` and ask for the section you want. If there are several videos, include the filename.
 
-저장소를 직접 받기 어려우면 위 **프로젝트 ZIP 받기**를 누르고 압축을 풉니다. `AGENTS.md`가 보이는 폴더를 Codex에서 열고 “예제 영상으로 실행해 줘”라고 보내세요. 영상이 열리지 않을 때는 H.264로 저장한 MP4를 권장합니다.
+- “Analyze the entire video.”
+- “Make a PDF for 30 seconds starting at 01:10.”
+- “The report shows too many cuts. Lower the detection sensitivity and run it again.”
 
-## PDF 읽기
+If the video won’t open, try an MP4 encoded with H.264.
 
-첫 장 하단의 색 띠는 샷이 길수록 가로로 길어집니다. 긴 영상은 첫 장에 최대 24개의 대표 화면을 고르고, 상세 페이지에는 모든 샷을 싣습니다. 각 샷의 큰 색상표에는 중간 프레임에서 뽑은 최대 5색의 HEX, RGB, 면적 비율이 표시됩니다. 왼쪽 아래 `← 01`을 누르면 첫 장으로 돌아갑니다.
+## What stays the same across videos?
 
-[실행 규칙](AGENTS.md) · [A4 조판과 수치 기준](A4.md) · [무음 예제 영상](example/sample.mp4)
+Every report uses the same portrait A4 template and bundled Nanum Myeongjo fonts. The frames keep their original proportions, so the layout adapts to the video’s aspect ratio. The PDF uses short Korean labels, numbers and color codes, with no commentary.
+
+- **Page 1** shows up to 24 thumbnails, or 20 when the width-to-height ratio is below 0.85. The color strip covers every shot. Wider sections mean longer shots.
+- **Each shot gets a full page**, even when the overview skips its thumbnail. It shows three stills, timestamps, frame count, brightness, saturation and frame-to-frame change. Up to five colors from the middle frame appear with HEX, RGB and percentage of the frame.
+- **Navigation** works in PDF readers that support internal links. Select a thumbnail or a section of the color strip to open a shot. Select `← 01` to return to the overview.
+
+[Codex instructions](AGENTS.md) · [A4 layout and measurement rules](A4.md) · [Silent sample video](example/sample.mp4)
 
 <details>
-<summary>직접 실행하는 경우</summary>
+<summary>Run from a terminal</summary>
 
-Python 3.12와 [uv](https://docs.astral.sh/uv/getting-started/installation/)가 있으면 프로젝트 폴더에서 실행합니다. Windows에서는 `.venv/bin/python`을 `.venv\Scripts\python.exe`로 바꾸세요.
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/). Run these commands from the project folder.
+
+**macOS and Linux**
 
 ```sh
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python film.py example/sample.mp4
-.venv/bin/python film.py "input/movie.mp4" --start 01:10 --duration 30
 ```
 
-`film.py --help`로 옵션을 확인할 수 있습니다. 테스트는 `.venv/bin/python -m unittest discover -s tests`로 실행합니다.
+**Windows PowerShell**
+
+```powershell
+uv venv --python 3.12 .venv
+uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt
+.\.venv\Scripts\python.exe film.py example/sample.mp4
+```
+
+Replace `example/sample.mp4` with your file path. Append `--start 01:10 --duration 30` for a 30-second excerpt. Omit both options for the full video.
+
+Use the same Python executable with `film.py --help` to see all options or `-m unittest discover -s tests` to run the tests.
 
 </details>
 
-[PySceneDetect](https://github.com/Breakthrough/PySceneDetect) · [OpenCV](https://github.com/opencv/opencv-python) · [color-analysis-tool](https://github.com/MichailSemoglou/color-analysis-tool) · [Pillow](https://python-pillow.org/) · [ReportLab](https://www.reportlab.com/) · [나눔명조](https://github.com/google/fonts/tree/main/ofl/nanummyeongjo) ([OFL](fonts/OFL.txt))
+[PySceneDetect](https://github.com/Breakthrough/PySceneDetect) · [OpenCV](https://github.com/opencv/opencv-python) · [color-analysis-tool](https://github.com/MichailSemoglou/color-analysis-tool) · [Pillow](https://python-pillow.org/) · [ReportLab](https://www.reportlab.com/) · [Nanum Myeongjo](https://github.com/google/fonts/tree/main/ofl/nanummyeongjo) ([font license](fonts/OFL.txt))
